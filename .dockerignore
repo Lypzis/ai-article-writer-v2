@@ -1,0 +1,13 @@
+.git
+.gradle
+build
+out
+.idea
+*.iml
+.env
+.env.*
+!/.env.example
+docker-data
+node_modules
+npm-debug.log
+

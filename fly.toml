@@ -1,0 +1,30 @@
+app = "ai-article-writer-blue-dust-9394"
+primary_region = "gru"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "8080"
+  KTOR_ENV = "production"
+  LOG_LEVEL = "INFO"
+  DATABASE_DRIVER = "org.postgresql.Driver"
+  DATABASE_MAX_POOL_SIZE = "5"
+  USE_MOCK_DATA = "true"
+  ENABLE_ARTICLE_SCHEDULER = "false"
+  ARTICLE_SCHEDULER_TIMEZONE = "America/New_York"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+  [[http_service.checks]]
+    interval = "15s"
+    timeout = "2s"
+    grace_period = "10s"
+    method = "GET"
+    path = "/health"
